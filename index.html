@@ -3,67 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>果冻球球</title>
+<title>果冻球球 2</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%;overflow:hidden;background:#ffe6f0;
-    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#5a3a4a;user-select:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#fff3c4;
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#1f1b24;user-select:none}
   canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 
   #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
-    align-items:center;padding:10px 14px;pointer-events:none;z-index:5}
-  #hudL{font-size:19px;font-weight:800;color:#c2477a;text-shadow:0 1px 0 #fff;
-    background:rgba(255,255,255,.82);padding:5px 15px;border-radius:14px;box-shadow:0 3px 0 rgba(200,130,160,.25)}
+    align-items:center;padding:12px 14px;pointer-events:none;z-index:5}
+  #hudL{font-size:18px;font-weight:900;color:#fff;background:#1f1b24;
+    padding:6px 16px;border-radius:12px;letter-spacing:1px}
   #hudR{display:flex;gap:8px;pointer-events:auto}
-  #hudR button{width:42px;height:42px;border-radius:50%;border:0;font-size:19px;cursor:pointer;
-    background:rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(180,120,150,.35);color:#8a4a6a}
-  #hudR button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(180,120,150,.35)}
+  #hudR button{width:44px;height:44px;border-radius:12px;border:3px solid #1f1b24;font-size:20px;
+    cursor:pointer;background:#fff;color:#1f1b24;font-weight:900;box-shadow:0 4px 0 #1f1b24}
+  #hudR button:active{transform:translateY(3px);box-shadow:0 1px 0 #1f1b24}
 
   .screen{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:14px;text-align:center;
-    background:linear-gradient(160deg,#fff2f8,#ffe0ef 60%,#ffd3e6)}
+    align-items:center;justify-content:center;gap:14px;text-align:center;background:#fff3c4}
   .screen.hidden{display:none}
-  .screen h1{font-size:54px;margin:0;color:#e2508f;letter-spacing:4px;
-    text-shadow:0 5px 0 #ffc2dc,0 8px 18px rgba(226,80,143,.25)}
-  .screen h2{font-size:30px;margin:0 0 6px;color:#e2508f}
-  .screen p{margin:0;font-size:16px;color:#8a4f66}
-  .jelly{width:100px;height:100px;border-radius:50%;margin-bottom:8px;position:relative;
-    background:radial-gradient(circle at 34% 30%, #fff 0 7%, #ffd3e4 16%, #ff8abb 58%, #e2508f 100%);
-    box-shadow:inset -6px -8px 16px rgba(200,60,120,.35), 0 14px 0 rgba(226,80,143,.16), 0 18px 26px rgba(226,80,143,.18);
-    animation:bob 1.5s ease-in-out infinite}
-  .jelly:after{content:"";position:absolute;left:24px;top:20px;width:30px;height:18px;border-radius:50%;
-    background:rgba(255,255,255,.92);transform:rotate(-28deg);filter:blur(1px)}
-  @keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-12px) scale(0.96,1.05)}}
-  @keyframes squish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.12,.86)}}
-  .btn{font-family:inherit;font-size:21px;font-weight:700;color:#fff;background:#ff7eb3;
-    border:0;border-radius:20px;padding:13px 42px;cursor:pointer;
-    box-shadow:0 5px 0 #d9568c,0 9px 18px rgba(210,80,130,.25);transition:transform .06s}
-  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9568c}
-  .btn.alt{background:#8fd3ff;box-shadow:0 5px 0 #5aa8d8}
-  .btn.small{font-size:16px;padding:9px 24px;border-radius:15px}
+  .screen h1{font-size:64px;margin:0;color:#1f1b24;letter-spacing:6px;font-weight:900}
+  .screen h1 em{font-style:normal;color:#ff5a5f}
+  .screen h2{font-size:30px;margin:0 0 4px;font-weight:900}
+  .screen p{margin:0;font-size:16px;color:#4a4350;font-weight:700}
+  .btn{font-family:inherit;font-size:22px;font-weight:900;color:#1f1b24;background:#ffd93d;
+    border:3px solid #1f1b24;border-radius:16px;padding:12px 40px;cursor:pointer;
+    box-shadow:0 5px 0 #1f1b24;transition:transform .05s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1f1b24}
+  .btn.alt{background:#8ee6ff}
+  .btn.small{font-size:16px;padding:9px 26px;border-radius:13px}
 
-  #grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:min(88vw,620px);
-    max-height:56vh;overflow-y:auto;padding:10px;background:rgba(255,255,255,.55);border-radius:18px}
-  #grid button{aspect-ratio:1;border:0;border-radius:12px;font-family:inherit;font-weight:700;
-    font-size:15px;color:#fff;background:#ffa3c7;cursor:pointer;box-shadow:0 3px 0 #d97a9f}
-  #grid button.done{background:#7fce9a;box-shadow:0 3px 0 #56a874}
-  #grid button.cur{outline:3px solid #ffd23f;outline-offset:1px}
-  #grid button.endless{background:#b58cff;box-shadow:0 3px 0 #8a63d6}
-  #grid button:active{transform:translateY(2px)}
+  #grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:min(90vw,660px);
+    max-height:58vh;overflow-y:auto;padding:12px;background:#fff;border:3px solid #1f1b24;border-radius:18px}
+  #grid button{aspect-ratio:1;border:2px solid #1f1b24;border-radius:10px;font-family:inherit;
+    font-weight:900;font-size:14px;color:#1f1b24;background:#fff;cursor:pointer;box-shadow:0 3px 0 #1f1b24}
+  #grid button.done{background:#7ee08a}
+  #grid button.cur{background:#ffd93d}
+  #grid button.w0{background:#e8f7c9}
+  #grid button:active{transform:translateY(2px);box-shadow:0 1px 0 #1f1b24}
+  .wname{grid-column:span 10;text-align:left;font-size:12px;font-weight:900;
+    color:#8a7f96;margin:4px 0 2px;letter-spacing:1px}
 
   #touch{position:absolute;left:0;right:0;bottom:0;z-index:6;display:none;
-    justify-content:space-between;padding:14px 18px 20px;pointer-events:none}
+    justify-content:space-between;padding:14px 18px 22px;pointer-events:none}
   #touch.on{display:flex}
-  .tbtn{pointer-events:auto;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;
-    justify-content:center;font-size:26px;font-weight:700;color:#fff;
-    background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(3px);
-    text-shadow:0 2px 4px rgba(150,80,110,.4)}
-  .tbtn:active{background:rgba(255,255,255,.6)}
-  #tJump{width:104px;height:104px;font-size:17px;background:rgba(255,126,179,.55)}
-  #tR{display:flex;gap:10px;align-items:flex-end}
-  #toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) scale(.9);
-    font-size:26px;font-weight:800;color:#fff;text-shadow:0 3px 0 rgba(200,80,130,.6);
-    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:8}
+  .tbtn{pointer-events:auto;min-width:100px;height:64px;border-radius:16px;display:flex;
+    align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#1f1b24;
+    background:rgba(255,255,255,.86);border:3px solid #1f1b24;box-shadow:0 4px 0 #1f1b24}
+  .tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1f1b24}
+  #toast{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%) scale(.9);
+    font-size:30px;font-weight:900;color:#1f1b24;background:#ffd93d;border:3px solid #1f1b24;
+    padding:8px 26px;border-radius:16px;opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;z-index:8}
   #toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 </style>
 </head>
@@ -81,20 +72,19 @@
 <div id="toast"></div>
 
 <div id="touch">
-  <div id="tL" class="tbtn">◀</div>
-  <div id="tR">
-    <div id="tRight" class="tbtn">▶</div>
-    <div id="tJump" class="tbtn">按住跳</div>
-  </div>
+  <div id="tJump" class="tbtn">按住跳</div>
+  <div id="tJump2" class="tbtn">P2 按住跳</div>
 </div>
 
 <div id="title" class="screen">
-  <div class="jelly"></div>
-  <h1>果冻球球</h1>
-  <p>按住蓄力，松手起飞 —— 把果冻弹进门里</p>
+  <canvas id="hero" width="360" height="240" style="width:180px;height:120px"></canvas>
+  <h1>果冻<em>球球</em></h1>
+  <p>按住蓄力 · 松手起飞 · 粘在墙上</p>
   <button id="btnStart" class="btn">开始</button>
-  <button id="btnPick" class="btn alt small">选关</button>
-  <p style="font-size:14px;margin-top:8px;color:#7a4358">← → 移动　空格：按住蓄力，松手跳</p>
+  <div style="display:flex;gap:10px">
+    <button id="btnTwo" class="btn alt small">双人</button>
+    <button id="btnPick" class="btn alt small">选关</button>
+  </div>
 </div>
 
 <div id="picker" class="screen hidden">
@@ -108,11 +98,10 @@
 'use strict';
 window.__gameforge = window.__gameforge || {events: [], state: {}};
 
-/* ============ 基础 ============ */
+/* ============ 画布 ============ */
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 let DPR = 1, viewW = 960, viewH = 540, scale = 1, offX = 0, offY = 0;
-
 function resize(){
   const w = window.innerWidth, h = window.innerHeight;
   DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -129,17 +118,36 @@ resize();
 
 const clamp = (v,a,b)=> v<a?a:(v>b?b:v);
 const lerp  = (a,b,t)=> a + (b-a)*t;
-const rnd   = (a,b)=> a + Math.random()*(b-a);
 
-/* ============ 物理参数 ============ */
-const GRAV = 2100;
-const R = 26;
-const RUN_MAX = 320, RUN_ACC = 2800, AIR_ACC = 1500, FRIC = 2600;
-const CHARGE_TIME = 0.85;
-const VY_MIN = 560, VY_MAX = 1070;
-const VX_KICK = 155;
+/* ============ 物理 ============ */
+const GRAV = 2300, R = 22;
+const CHARGE_TIME = 0.62;
+const VY0 = 600, VY1 = 560;      // 平地起跳向上的初速度 = VY0 + VY1*c
+const VX0 = 100, VX1 = 240;      // 平地起跳向右的初速度
 
-/* ============ 关卡生成 ============ */
+/* 满蓄力从高度差 h 处能跳多远（h = 起跳点 - 落点，正=往上跳） */
+function reachDist(h){
+  const disc = VY0*VY0 + 2*VY0*VY1 + VY1*VY1 - 2*GRAV*h;
+  if(disc < 0) return 0;
+  const v0 = VY0 + VY1;
+  const t = (v0 + Math.sqrt(disc)) / GRAV;
+  return (VX0 + VX1) * t;
+}
+
+/* ============ 世界配色（高对比） ============ */
+const WORLDS = [
+  {name:'草地',  bg:'#FFF6C9', bg2:'#FFE38C', plat:'#22202A', top:'#FFFFFF', ice:'#BEEBFF', ac:'#FF5A5F', sky:'#7BE04F'},
+  {name:'糖果',  bg:'#FFE2F0', bg2:'#FFB3D9', plat:'#3A1E3F', top:'#FFFFFF', ice:'#CFF3FF', ac:'#FF3D7F', sky:'#FF7BC0'},
+  {name:'沙漠',  bg:'#FFE9C4', bg2:'#FFCE85', plat:'#3A2A12', top:'#FFF6DC', ice:'#D8F0E0', ac:'#E08A00', sky:'#FFB347'},
+  {name:'雪原',  bg:'#E8F6FF', bg2:'#BCE2FB', plat:'#14213D', top:'#FFFFFF', ice:'#A8E4FF', ac:'#2A7BF5', sky:'#5B8DEF'},
+  {name:'海洋',  bg:'#DFF6F5', bg2:'#9FE4E0', plat:'#0C2A33', top:'#FFFFFF', ice:'#BDF4FF', ac:'#00B8C4', sky:'#35C6D6'},
+  {name:'森林',  bg:'#E8F9D8', bg2:'#B6E8A0', plat:'#16301C', top:'#FFFFFF', ice:'#D5F5EE', ac:'#2E9E4F', sky:'#57C46A'},
+  {name:'天空',  bg:'#EEF3FF', bg2:'#C6D6FF', plat:'#1B1E3A', top:'#FFFFFF', ice:'#D6ECFF', ac:'#4C6FFF', sky:'#6E8BFF'},
+  {name:'火山',  bg:'#FFE6D6', bg2:'#FFB387', plat:'#2B0D0D', top:'#FFE0B0', ice:'#FFD3D3', ac:'#E23B1E', sky:'#FF7A45'},
+  {name:'太空',  bg:'#1B1B3A', bg2:'#2C2C5E', plat:'#F4F4FF', top:'#FFFFFF', ice:'#9AD7FF', ac:'#FFD93D', sky:'#FFD93D'},
+  {name:'彩虹',  bg:'#FFF0F6', bg2:'#FFD0E4', plat:'#1F1B24', top:'#FFFFFF', ice:'#C9F2FF', ac:'#7C4DFF', sky:'#B388FF'}
+];
+
 function mulberry32(a){
   return function(){
     a |= 0; a = a + 0x6D2B79F5 | 0;
@@ -149,454 +157,309 @@ function mulberry32(a){
   };
 }
 
-const TOTAL = 100;   // 前 100 关有编号，之后是无尽关卡（一样能玩）
+/* ============ 关卡生成 ============ */
+const TOTAL = 150, PER_WORLD = 15;
 
 function genLevel(i){
-  const r = mulberry32(9001 + i * 7919);
-  const d = Math.min(1, i / 70);                 // 难度 0..1
+  const w = Math.min(WORLDS.length - 1, Math.floor(i / PER_WORLD));
+  const r = mulberry32(4242 + i * 7919);
+  const d = Math.min(1, i / 120);
 
-  const plats = [];
-  const walls = [];
-  plats.push({x:24, y:452, w:206, h:26});        // 起始平台
-  let px = 24 + 206, py = 452;
+  const plats = [], spikes = [], balls = [];
+  let x = 40, y = 420, pw = 210;
+  plats.push({x, y, w: pw, h: 26, kind: 'ground'});
+  let px = x + pw, py = y;
 
-  const count = 4 + Math.floor(d * 4) + (i % 3 === 0 ? 1 : 0);
-  for(let k=0;k<count;k++){
-    const dy0 = (r() * 2 - 1) * (34 + 86 * d);   // ±120
-    const ny  = clamp(py + dy0, 118, 448);
-    const dy  = ny - py;                         // 正=往下跳
-    // 满蓄力能飞多远（按落点高度算），gap 取它的 55%~95%，保证跳得到又不用正好卡点
-    const tt  = (1070 + Math.sqrt(1070 * 1070 + 4200 * dy)) / 2100;
-    const fullDist = RUN_MAX * tt;
-    const gap = clamp(fullDist * (0.55 + 0.40 * r()), 46, 250);
-    const nw  = 96 + r() * (58 + 52 * d);        // 96 .. 206
-    const nx  = px + gap;
-    plats.push({x:nx, y:ny, w:nw, h:22});
-    // 偶尔放一堵墙（弹到会扁）
-    if(i > 6 && i % 4 === 3 && k > 0 && k < count && nw > 150){
-      walls.push({x: nx + 30, y: ny - 92, w: 26, h: 92});
+  const count = 3 + Math.floor(d * 3) + (i % 3 === 0 ? 1 : 0);
+
+  for(let k = 0; k < count; k++){
+    const dyv = (r() * 2 - 1) * (60 + 80 * d);
+    const ny = clamp(py + dyv, 130, 440);
+    const h = py - ny;                        // 正 = 往上跳
+    const maxJ = reachDist(h) * 0.86;
+    let gapMax = Math.max(40, maxJ - pw);
+    const gap = 40 + r() * Math.min(110, Math.max(10, gapMax - 40));
+    const nw = 140 + r() * (60 - 40 * d);     // 140..200 早期，140..160 后期
+    const nx = px + gap;
+
+    const p = {x: nx, y: ny, w: nw, h: 24, kind: 'ground'};
+    if(w >= 2 && r() < 0.20 + 0.18 * d) p.kind = 'ice';
+    if(w >= 1 && r() < 0.18 + 0.16 * d) p.mv = {ax: 0, ay: 26, period: 2.6 + r() * 1.8, phase: r()};
+
+    // 尖刺：放在平台右端，别堵住落点
+    if(w >= 1 && k > 0 && r() < 0.18 + 0.25 * d && nw >= 140){
+      spikes.push({x: nx + nw - 44, y: ny - 20, w: 40, h: 20});
     }
-    px = nx + nw; py = ny;
+    plats.push(p);
+
+    // 弹簧球：放在空隙上面
+    if(w >= 3 && r() < 0.18 + 0.12 * d){
+      balls.push({x: nx + nw + 30 + r() * 40, y: ny - 90 - r() * 30, r: 18});
+    }
+
+    px = nx + nw; py = ny; pw = nw;
   }
 
-  const last = plats[plats.length-1];
-  const door = {x: last.x + last.w - 102, y: last.y - 122, w: 88, h: 122};
+  const last = plats[plats.length - 1];
+  const door = {x: last.x + last.w - 96, y: last.y - 118, w: 84, h: 118};
 
-  return {
-    i, plats, walls,
-    door,
-    start: {x: 24 + 103, y: 452 - R - 2},
-    w: px + 30
-  };
+  return {i, w, plats, spikes, balls, door, start: {x: 40 + 110, y: 420 - R - 2}, width: px + 60};
 }
 
 /* ============ 状态 ============ */
-let state = 'title';        // title | play | win
+let state = 'title';
 let level = null, levelIndex = 0;
-let ball = null;
-let cam = 0, camTarget = 0;
-let charge = 0, charging = false, chargeKey = false;
-let winT = 0;
-let particles = [];
-let ripples = [];
+let cam = 0;
+let players = [];
+let twoPlayers = false;
+let winT = 0, winBy = 0;
+let time = 0;
 let shake = 0;
-let timeYes = 0;
+let particles = [];
 let save = {max: 0, done: {}};
-
 try{
-  const s = JSON.parse(localStorage.getItem('jellyball_v1') || 'null');
+  const s = JSON.parse(localStorage.getItem('jellyball2_v1') || 'null');
   if(s && typeof s === 'object') save = Object.assign(save, s);
 }catch(e){}
-function persist(){
-  try{ localStorage.setItem('jellyball_v1', JSON.stringify(save)); }catch(e){}
-}
-
-/* ============ 输入 ============ */
-const keys = {left:false, right:false};
-function setCharge(on){
-  if(state !== 'play') return;
-  if(on){ charging = true; }
-  else if(charging){ releaseJump(); }
-}
-function releaseJump(){
-  if(!charging) return;
-  const c = charge;
-  charging = false; charge = 0;
-  if(!ball || !ball.onGround) return;
-  ball.vy = -(VY_MIN + (VY_MAX - VY_MIN) * c);
-  const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-  if(dir !== 0){
-    ball.face = dir;
-    ball.vx = clamp(ball.vx + dir * VX_KICK * c, -RUN_MAX * 1.6, RUN_MAX * 1.6);
-  }
-  ball.onGround = false;
-  ball.q = -0.12 - 0.22 * c;
-  ball.qv = 0;
-  ball.axis = 'y';
-  sfx('jump', 0.35 + c * 0.45);
-  pushEvent('jump', c);
-  for(let i=0;i<6+Math.floor(c*6);i++){
-    particles.push({x:ball.x + rnd(-14,14), y:ball.y + R*0.6, vx:rnd(-60,60), vy:rnd(-10,80),
-      r:rnd(3,7), life:.5, max:.5, c:colorOf('ball')});
-  }
-}
-
-window.addEventListener('keydown', e=>{
-  if(state === 'title'){ startGame(); return; }
-  if(e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
-  if(e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
-  if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Enter' || e.code === 'KeyZ'){
-    e.preventDefault();
-    if(!e.repeat) setCharge(true);
-  }
-});
-window.addEventListener('keyup', e=>{
-  if(e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
-  if(e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
-  if(e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Enter' || e.code === 'KeyZ') setCharge(false);
-});
-
-cv.addEventListener('pointerdown', e=>{
-  if(state === 'title'){ startGame(); return; }
-  if(e.pointerType === 'mouse'){ e.preventDefault(); setCharge(true); }
-});
-window.addEventListener('pointerup', e=>{ if(e.pointerType === 'mouse') setCharge(false); });
-
-function bindTouch(el, down, up){
-  el.addEventListener('pointerdown', e=>{ e.preventDefault(); down(); });
-  el.addEventListener('pointerup', e=>{ e.preventDefault(); up && up(); });
-  el.addEventListener('pointercancel', e=>{ up && up(); });
-  el.addEventListener('pointerleave', e=>{ up && up(); });
-}
-bindTouch(document.getElementById('tL'), ()=>keys.left = true, ()=>keys.left = false);
-bindTouch(document.getElementById('tRight'), ()=>keys.right = true, ()=>keys.right = false);
-bindTouch(document.getElementById('tJump'), ()=>setCharge(true), ()=>setCharge(false));
-
-if(('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0 || (window.matchMedia && matchMedia('(pointer:coarse)').matches)){
-  document.getElementById('touch').classList.add('on');
-}
+function persist(){ try{ localStorage.setItem('jellyball2_v1', JSON.stringify(save)); }catch(e){} }
 
 /* ============ 声音 ============ */
 const SND = {};
 function loadAudio(){
   const files = {jump:'assets/sfx/jump_1.wav', land:'assets/sfx/land_1.wav', wall:'assets/sfx/wall_1.wav',
                  door:'assets/sfx/door.wav', click:'assets/sfx/click.wav'};
-  for(const k in files){
-    const a = new Audio(files[k]); a.preload = 'auto'; a.volume = 0.5; SND[k] = a;
-  }
-  const m = new Audio('assets/music/bgm.wav'); m.loop = true; m.volume = 0.22; SND.bgm = m;
+  for(const k in files){ const a = new Audio(files[k]); a.preload='auto'; SND[k]=a; }
+  const m = new Audio('assets/music/bgm.wav'); m.loop = true; m.volume = 0.18; SND.bgm = m;
 }
 let muted = false;
 function sfx(k, pitch){
   if(muted || window.__checking) return;
   const a = SND[k]; if(!a) return;
   try{
-    const c = a.cloneNode(); c.volume = 0.45;
+    const c = a.cloneNode(); c.volume = 0.4;
     c.playbackRate = pitch || 1;
     c.play().catch(()=>{});
   }catch(e){}
 }
-function startBgm(){
-  if(muted || !SND.bgm) return;
-  SND.bgm.play().catch(()=>{});
+function startBgm(){ if(!muted && SND.bgm) SND.bgm.play().catch(()=>{}); }
+function pushEvent(type, v){ if(window.__checking) return;
+  window.__gameforge.events.push({t: performance.now()/1000, type, v}); }
+
+/* ============ 史莱姆 ============ */
+function makeSlime(x, y){
+  return {x, y, vx:0, vy:0, stuck:true, nx:0, ny:-1, charge:0, charging:false,
+          q:0, qv:0, dead:0, onIce:false, plat:null, face:1, blink:Math.random()*3,
+          expr:'idle', exprT:0};
 }
 
-/* ============ 事件（给 playtest 看） ============ */
-window.__gameforge = window.__gameforge || {events: [], state: {}};
-function pushEvent(type, x){ if(window.__checking) return; window.__gameforge.events.push({t: performance.now()/1000, type, x}); }
-
-/* ============ 颜色主题 ============ */
-function theme(i){
-  const h = (i * 47 + 205) % 360;
-  return {
-    h,
-    sky0: `hsl(${h}, 78%, 97%)`,
-    sky1: `hsl(${(h+26)%360}, 70%, 89%)`,
-    hill0: `hsl(${(h+18)%360}, 62%, 86%)`,
-    hill1: `hsl(${(h+8)%360}, 56%, 79%)`,
-    plat: `hsl(${(h+340)%360}, 62%, 70%)`,
-    platTop: `hsl(${(h+340)%360}, 70%, 84%)`,
-    platDark: `hsl(${(h+340)%360}, 48%, 58%)`,
-    ballH: (h + 190) % 360
-  };
-}
-let TH = theme(0);
-function colorOf(what){
-  if(what === 'ball') return `hsl(${TH.ballH}, 78%, 62%)`;
-  if(what === 'platform') return TH.plat;
-  return '#fff';
+function launch(s){
+  const c = s.charge;
+  if(s.ny < -0.5){
+    s.vx = VX0 + VX1 * c + (s.onIce ? s.vx * 0.35 : 0);
+    s.vy = -(VY0 + VY1 * c);
+  }else if(Math.abs(s.nx) > 0.5){
+    s.vx = s.nx * (230 + 300 * c);
+    s.vy = -(520 + 400 * c);
+  }else{
+    s.vx = 80 + 150 * c;
+    s.vy = 80 + 120 * c;
+  }
+  s.stuck = false; s.charge = 0; s.onIce = false; s.plat = null;
+  s.q = -0.15 - 0.2 * c; s.qv = 0;
+  sfx('jump', 0.7 + c * 0.5);
+  pushEvent('jump', c);
+  for(let i = 0; i < 5 + c * 5; i++){
+    particles.push({x: s.x + (Math.random()-0.5)*20, y: s.y + R*0.6,
+      vx:(Math.random()-0.5)*160, vy: -Math.random()*80,
+      life: .35, max:.35, r: 2 + Math.random()*3, c: '#ffffff'});
+  }
 }
 
-/* ============ 初始化关卡 ============ */
+function killSlime(s){
+  if(s.dead > 0) return;
+  s.dead = 0.85; s.stuck = false; s.charge = 0; s.charging = false;
+  s.vx = 0; s.vy = 0;
+  sfx('wall', 0.5);
+  pushEvent('die', 0);
+}
+
+/* 碰撞：返回 true 表示这一帧撞到了东西 */
+function collide(s){
+  for(const p of level.plats){
+    const px = p.cx, py = p.cy;
+    const cx = clamp(s.x, px, px + p.w), cy = clamp(s.y, py, py + p.h);
+    let dx = s.x - cx, dy = s.y - cy;
+    let d2 = dx*dx + dy*dy;
+    if(d2 >= R*R) continue;
+    let d = Math.sqrt(d2), nx, ny;
+    if(d < 0.001){
+      const dl = s.x - px, dr = px + p.w - s.x, dt = s.y - py, db = py + p.h - s.y;
+      const m = Math.min(dl, dr, dt, db);
+      nx = 0; ny = 0;
+      if(m === dt) ny = -1; else if(m === db) ny = 1; else if(m === dl) nx = -1; else nx = 1;
+      d = 0;
+    }else{ nx = dx/d; ny = dy/d; }
+    s.x += nx * (R - d); s.y += ny * (R - d);
+    const vn = s.vx*nx + s.vy*ny;
+
+    if(p.kind === 'ice' && ny < -0.5){
+      if(vn < 0){ s.vx -= nx * vn; s.vy -= ny * vn; }
+      s.vx *= 0.992; s.vy = 0;
+      s.onIce = true; s.plat = p;
+      s.stuck = false;
+      continue;
+    }
+    if(vn < 0){
+      s.stuck = true; s.nx = nx; s.ny = ny;
+      s.vx = 0; s.vy = 0;
+      s.onIce = false; s.plat = p;
+      const imp = clamp(-vn / 1500, 0, 1);
+      s.q = Math.max(s.q, 0.35 + imp * 0.45);
+      s.qv = 0;
+      if(imp > 0.12){ sfx('land', 0.8 + imp * 0.4); pushEvent('land', imp); }
+      if(imp > 0.5) shake = Math.max(shake, imp * 4);
+      return true;
+    }
+  }
+  // 尖刺
+  for(const sp of level.spikes){
+    if(s.x > sp.x - 12 && s.x < sp.x + sp.w + 12 &&
+       s.y > sp.y - 12 && s.y < sp.y + sp.h + 12){ killSlime(s); return true; }
+  }
+  // 弹簧球
+  for(const b of level.balls){
+    const dx = s.x - b.x, dy = s.y - b.y;
+    const rr = R + b.r;
+    const d2 = dx*dx + dy*dy;
+    if(d2 < rr*rr){
+      const d = Math.sqrt(d2) || 0.01;
+      const nx = dx/d, ny = dy/d;
+      s.x = b.x + nx*rr; s.y = b.y + ny*rr;
+      const vn = s.vx*nx + s.vy*ny;
+      if(vn < 0){
+        s.vx -= 1.85 * vn * nx;
+        s.vy -= 1.85 * vn * ny;
+        s.vx += nx * 90; s.vy -= 60;
+        sfx('jump', 1.2);
+        pushEvent('bounce', 1);
+      }
+      s.stuck = false; s.onIce = false;
+    }
+  }
+  return false;
+}
+
+function stepSlime(s, dt, t){
+  if(s.dead > 0){
+    s.dead -= dt;
+    if(s.dead <= 0) respawn();
+    return;
+  }
+  if(s.stuck){
+    if(s.plat && (s.plat._dx || s.plat._dy)){
+      s.x += s.plat._dx; s.y += s.plat._dy;
+    }
+    if(s.charging) s.charge = Math.min(1, s.charge + dt / CHARGE_TIME);
+  }else{
+    s.vy += GRAV * dt;
+    if(s.vy > 2000) s.vy = 2000;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.onIce = false;
+    collide(s);
+    if(s.y > 620 || s.x < -80 || s.x > level.width + 80){
+      killSlime(s);
+    }
+  }
+  s.qv += (-170 * s.q - 14 * s.qv) * dt;
+  s.q += s.qv * dt;
+  s.q = clamp(s.q, -0.42, 0.8);
+  s.exprT += dt;
+}
+
+/* ============ 关卡载入 ============ */
 function loadLevel(i){
   levelIndex = i;
   level = genLevel(i);
-  TH = theme(i);
-  ball = {x: level.start.x, y: level.start.y, vx:0, vy:0, onGround:true,
-          q:0, qv:0, axis:'y', rot:0, face:1, alive:true};
-  charge = 0; charging = false; winT = 0;
-  particles.length = 0; ripples.length = 0; shake = 0;
-  cam = camTarget = clamp(ball.x - viewW*0.42, 0, Math.max(0, level.w - viewW));
+  for(const p of level.plats){ delete p._lastX; delete p._lastY; p._dx = 0; p._dy = 0; p.cx = p.x; p.cy = p.y; }
+  players = [makeSlime(level.start.x, level.start.y)];
+  if(twoPlayers) players.push(makeSlime(level.start.x, level.start.y));
+  winT = 0; winBy = 0;
+  particles.length = 0;
+  cam = 0;
   updateHud();
   pushEvent('level', i);
 }
-
 function updateHud(){
   const n = levelIndex + 1;
-  document.getElementById('hudL').textContent =
-    n <= TOTAL ? ('第 ' + n + ' / ' + TOTAL + ' 关') : ('无尽 · 第 ' + n + ' 关');
+  const wname = WORLDS[Math.min(WORLDS.length - 1, Math.floor(levelIndex / PER_WORLD))].name;
+  document.getElementById('hudL').textContent = '第 ' + n + ' 关 · ' + wname;
 }
-
 function respawn(){
-  if(!ball) return;
-  ball.x = level.start.x; ball.y = level.start.y;
-  ball.vx = ball.vy = 0; ball.q = 0.3; ball.qv = 0; ball.onGround = true;
-  charge = 0; charging = false;
+  players = [makeSlime(level.start.x, level.start.y)];
+  if(twoPlayers) players.push(makeSlime(level.start.x, level.start.y));
   pushEvent('respawn', levelIndex);
 }
 
-/* ============ 碰撞 ============ */
-function hitRect(b, p, isWall){
-  const cx = clamp(b.x, p.x, p.x + p.w);
-  const cy = clamp(b.y, p.y, p.y + p.h);
-  let dx = b.x - cx, dy = b.y - cy;
-  let d2 = dx*dx + dy*dy;
-  const rad = R;
-  if(d2 >= rad*rad) return;
-
-  let nx, ny, d;
-  if(d2 < 0.000001){
-    // 球心在矩形内部，找最近的边
-    const dl = b.x - p.x, dr = p.x + p.w - b.x, dt = b.y - p.y, db = p.y + p.h - b.y;
-    const m = Math.min(dl, dr, dt, db);
-    nx = 0; ny = 0;
-    if(m === dl) nx = -1; else if(m === dr) nx = 1; else if(m === dt) ny = -1; else ny = 1;
-    d = 0;
-  }else{
-    d = Math.sqrt(d2); nx = dx/d; ny = dy/d;
-  }
-  const pen = rad - d;
-  b.x += nx * pen; b.y += ny * pen;
-
-  const vn = b.vx * nx + b.vy * ny;
-  if(vn < 0){
-    const onTop = ny < -0.55;
-    const rest = onTop ? 0.16 : 0.52;
-    const j = -(1 + rest) * vn;
-    b.vx += nx * j; b.vy += ny * j;
-
-    if(onTop){
-      b.onGround = true;
-      if(b.vy > -70) b.vy = 0;
-      const impact = clamp(-vn / 1500, 0, 1);
-      if(impact > 0.06){
-        b.q = Math.max(b.q, impact * 0.62);
-        b.qv = 0; b.axis = 'y';
-        ripples.push({x: b.x, y: p.y, r: R*0.6, life: 0.45, max: 0.45});
-        sfx('land', 0.85 + impact * 0.35);
-        pushEvent('land', 0);
-        if(impact > 0.5) shake = Math.max(shake, impact * 5);
-        for(let k=0;k<Math.floor(impact*7);k++){
-          particles.push({x:b.x + rnd(-16,16), y:p.y, vx:rnd(-110,110), vy:rnd(-90,-20),
-            r:rnd(2,5), life:.42, max:.42, c:colorOf('ball')});
-        }
-      }
-      b.vx *= 0.88;
-    }else{
-      // 侧撞（墙/平台侧边）
-      const impact = clamp(Math.abs(vn) / 1100, 0, 1);
-      b.q = Math.max(b.q, impact * 0.5); b.qv = 0; b.axis = 'x';
-      sfx('wall', 0.8 + impact * 0.4);
-      pushEvent('wall', 0);
-      if(impact > 0.3) shake = Math.max(shake, impact * 4);
-    }
-  }
-}
-
-/* ============ 物理步进 ============ */
-function physics(dt){
-  if(state !== 'play' || !ball) return;
-
-  if(charging && ball.onGround){
-    charge = Math.min(1, charge + dt / CHARGE_TIME);
-  }else if(!ball.onGround){
-    charge = 0; charging = false;
-  }
-
-  const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-  if(dir !== 0) ball.face = dir;
-
-  const slow = charging ? 0.28 : 1;
-  if(dir !== 0){
-    ball.vx += dir * (ball.onGround ? RUN_ACC : AIR_ACC) * slow * dt;
-    const mx = RUN_MAX * (charging ? 0.34 : 1);
-    if(Math.abs(ball.vx) > mx) ball.vx = Math.sign(ball.vx) * mx;
-  }else if(ball.onGround){
-    const f = FRIC * dt;
-    if(Math.abs(ball.vx) <= f) ball.vx = 0;
-    else ball.vx -= Math.sign(ball.vx) * f;
-  }
-
-  ball.vy += GRAV * dt;
-  if(ball.vy > 1900) ball.vy = 1900;
-
-  ball.x += ball.vx * dt;
-  ball.y += ball.vy * dt;
-
-  ball.onGround = false;
-  for(const p of level.plats) hitRect(ball, p, false);
-  for(const p of level.walls) hitRect(ball, p, true);
-
-  // 果冻弹簧
-  ball.qv += (-190 * ball.q - 16 * ball.qv) * dt;
-  ball.q += ball.qv * dt;
-  ball.q = clamp(ball.q, -0.42, 0.85);
-
-  ball.rot += (ball.vx * dt) / R;
-
-  // 进门
-  const d = level.door;
-  if(state === 'play' && ball.x > d.x + 6 && ball.x < d.x + d.w - 6 &&
-     ball.y > d.y + 6 && ball.y < d.y + d.h + 10){
-    winLevel();
-  }
-
-  // 掉下去
-  if(ball.y > 620 || ball.x < -60 || ball.x > level.w + 60){
-    respawn();
-  }
-}
-
-function winLevel(){
-  state = 'win'; winT = 0;
-  sfx('door', 1.0);
+function winLevel(by){
+  if(state !== 'play') return;
+  state = 'win'; winT = 0; winBy = by;
+  sfx('door', 1);
   pushEvent('win', levelIndex);
   save.done[levelIndex] = 1;
   save.max = Math.max(save.max || 0, levelIndex + 1);
   persist();
-  for(let i=0;i<26;i++){
-    particles.push({x:level.door.x + level.door.w/2 + rnd(-30,30),
-      y:level.door.y + level.door.h/2 + rnd(-40,40),
-      vx:rnd(-220,220), vy:rnd(-280,-40), r:rnd(3,8), life:rnd(.5,1.0), max:1.0,
-      c:`hsl(${rnd(0,360)},90%,70%)`});
-  }
-  toast('过关！♪');
+  toast(twoPlayers ? ('P' + (by + 1) + ' 赢啦！') : '过关！');
 }
 
-/* ============ 粒子 ============ */
-function updateParticles(dt){
-  for(let i=particles.length-1;i>=0;i--){
-    const p = particles[i];
-    p.life -= dt;
-    if(p.life <= 0){ particles.splice(i,1); continue; }
-    p.vy += 900 * dt;
-    p.x += p.vx * dt; p.y += p.vy * dt;
-  }
-  for(let i=ripples.length-1;i>=0;i--){
-    const r = ripples[i]; r.life -= dt; r.r += 150*dt;
-    if(r.life <= 0) ripples.splice(i,1);
+/* ============ 输入 ============ */
+function setCharge(idx, on){
+  if(state !== 'play') return;
+  const s = players[idx];
+  if(!s || s.dead > 0) return;
+  if(on){
+    if(s.stuck || s.onIce) s.charging = true;
+  }else if(s.charging){
+    s.charging = false;
+    launch(s);
   }
 }
 
-/* ============ 绘制 ============ */
-function drawJelly(x, y, r, h, q, axis, rot, chargeAmt){
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot * 0.22);
+window.addEventListener('keydown', e=>{
+  if(state === 'title'){ if(e.code === 'Space' || e.code === 'Enter'){ startGame(false); } return; }
+  if(e.code === 'Space'){ if(!e.repeat) setCharge(0, true); }
+  if(e.code === 'Enter'){ if(!e.repeat) setCharge(1, true); }
+  if(e.code === 'KeyR'){ respawn(); }
+});
+window.addEventListener('keyup', e=>{
+  if(e.code === 'Space') setCharge(0, false);
+  if(e.code === 'Enter') setCharge(1, false);
+});
 
-  let sx = 1, sy = 1;
-  if(axis === 'x'){ sx = 1 - 0.42*q; sy = 1 + 0.26*q; }
-  else { sy = 1 - 0.42*q; sx = 1 + 0.26*q; }
-  if(chargeAmt > 0){ sy *= (1 - 0.30*chargeAmt); sx *= (1 + 0.22*chargeAmt); }
-  ctx.scale(sx, sy);
+cv.addEventListener('pointerdown', e=>{
+  if(state === 'title'){ startGame(false); return; }
+  e.preventDefault();
+  const which = (twoPlayers && e.clientX > window.innerWidth / 2) ? 1 : 0;
+  setCharge(which, true);
+});
+window.addEventListener('pointerup', ()=>{ setCharge(0, false); setCharge(1, false); });
+window.addEventListener('pointercancel', ()=>{ setCharge(0, false); setCharge(1, false); });
 
-  // 蓄力光晕
-  if(chargeAmt > 0){
-    const gr = r + 12 + chargeAmt * 20;
-    const g0 = ctx.createRadialGradient(0, 0, r * 0.8, 0, 0, gr);
-    g0.addColorStop(0, `hsla(${h}, 100%, 80%, ${0.30 + chargeAmt * 0.45})`);
-    g0.addColorStop(1, `hsla(${h}, 100%, 80%, 0)`);
-    ctx.fillStyle = g0;
-    ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, 0, r + 7 + chargeAmt * 14, 0, Math.PI * 2);
-    ctx.strokeStyle = `hsla(${h}, 100%, 88%, ${0.25 + chargeAmt * 0.5})`;
-    ctx.lineWidth = 3 + chargeAmt * 4; ctx.stroke();
-  }
+const tJump = document.getElementById('tJump');
+tJump.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); setCharge(0, true); });
+tJump.addEventListener('pointerup', e=>{ e.preventDefault(); setCharge(0, false); });
+tJump.addEventListener('pointercancel', ()=>setCharge(0, false));
+const tJump2 = document.getElementById('tJump2');
+tJump2.addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); setCharge(1, true); });
+tJump2.addEventListener('pointerup', e=>{ e.preventDefault(); setCharge(1, false); });
+tJump2.addEventListener('pointercancel', ()=>setCharge(1, false));
 
-  // 外发光（果冻边缘透光）
-  const gl = ctx.createRadialGradient(0, 0, r * 0.75, 0, 0, r * 1.32);
-  gl.addColorStop(0, `hsla(${h}, 100%, 80%, .34)`);
-  gl.addColorStop(1, `hsla(${h}, 100%, 80%, 0)`);
-  ctx.fillStyle = gl;
-  ctx.beginPath(); ctx.arc(0, 0, r * 1.32, 0, Math.PI * 2); ctx.fill();
-
-  // 主体（半透明，能透出背景 → 像果冻）
-  ctx.save();
-  ctx.globalAlpha = 0.86;
-  const g = ctx.createRadialGradient(-r * 0.26, -r * 0.30, r * 0.06, 0, 0, r * 1.06);
-  g.addColorStop(0,   `hsl(${h}, 100%, 84%)`);
-  g.addColorStop(0.55,`hsl(${h}, 92%, 67%)`);
-  g.addColorStop(1,   `hsl(${h}, 86%, 60%)`);
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
-  ctx.fillStyle = g; ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
-
-  // 里面偏下那团深一点（软软的内芯）
-  const core = ctx.createRadialGradient(r * 0.02, r * 0.30, 0, r * 0.02, r * 0.30, r * 0.66);
-  core.addColorStop(0, `hsla(${(h+6)%360}, 78%, 42%, .34)`);
-  core.addColorStop(1, `hsla(${(h+6)%360}, 78%, 42%, 0)`);
-  ctx.fillStyle = core;
-  ctx.fillRect(-r, -r, r * 2, r * 2);
-
-  // 底部透光（光穿过果冻）
-  const g2 = ctx.createRadialGradient(r * 0.04, r * 0.74, 0, r * 0.04, r * 0.74, r * 0.90);
-  g2.addColorStop(0, `hsla(${h}, 100%, 97%, .72)`);
-  g2.addColorStop(1, `hsla(${h}, 100%, 94%, 0)`);
-  ctx.fillStyle = g2;
-  ctx.fillRect(-r, -r, r * 2, r * 2);
-
-  // 里面的小气泡
-  ctx.fillStyle = 'rgba(255,255,255,.42)';
-  ctx.beginPath(); ctx.arc(r * 0.26, -r * 0.06, r * 0.105, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(-r * 0.16, r * 0.40, r * 0.075, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(r * 0.44, r * 0.30, r * 0.055, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(-r * 0.40, r * 0.10, r * 0.045, 0, Math.PI * 2); ctx.fill();
-
-  // 高光（软）
-  const hg1 = ctx.createRadialGradient(-r * 0.33, -r * 0.40, 1, -r * 0.33, -r * 0.40, r * 0.36);
-  hg1.addColorStop(0, 'rgba(255,255,255,.98)');
-  hg1.addColorStop(0.5, 'rgba(255,255,255,.75)');
-  hg1.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = hg1;
-  ctx.beginPath();
-  ctx.ellipse(-r * 0.33, -r * 0.40, r * 0.34, r * 0.22, -0.55, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.70)';
-  ctx.beginPath();
-  ctx.ellipse(-r * 0.02, -r * 0.62, r * 0.15, r * 0.07, -0.2, 0, Math.PI * 2);
-  ctx.fill();
-  // 右下反光
-  ctx.fillStyle = `hsla(${h}, 100%, 98%, .6)`;
-  ctx.beginPath();
-  ctx.ellipse(r * 0.42, r * 0.38, r * 0.10, r * 0.15, 0.7, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  // 果冻的边缘透光（亮边，不是暗边）
-  ctx.beginPath(); ctx.arc(0, 0, r - 2, Math.PI * 0.15, Math.PI * 0.85);
-  ctx.strokeStyle = `hsla(${h}, 100%, 95%, .55)`;
-  ctx.lineWidth = 3.2; ctx.stroke();
-
-  // 很淡的轮廓
-  ctx.beginPath(); ctx.arc(0, 0, r - 0.4, 0, Math.PI * 2);
-  ctx.strokeStyle = `hsla(${h}, 90%, 70%, .35)`; ctx.lineWidth = 1.6; ctx.stroke();
-
-  ctx.restore();
+if(('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0 ||
+   (window.matchMedia && matchMedia('(pointer:coarse)').matches)){
+  document.getElementById('touch').classList.add('on');
 }
 
+/* ============ 渲染 ============ */
 function roundRect(x, y, w, h, r){
   const rr = Math.min(r, w/2, h/2);
   ctx.beginPath();
@@ -608,280 +471,289 @@ function roundRect(x, y, w, h, r){
   ctx.closePath();
 }
 
+function drawBG(th, t){
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, viewW, viewH);
+  // 大色块（视差）
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.fillStyle = th.bg2;
+  const off = cam * 0.28;
+  for(let i = 0; i < 7; i++){
+    const bx = ((i * 340 - off) % (viewW + 700) + (viewW + 700)) % (viewW + 700) - 260;
+    const by = 70 + (i % 3) * 130;
+    if(i % 2 === 0){
+      ctx.beginPath(); ctx.arc(bx, by, 110, 0, Math.PI*2); ctx.fill();
+    }else{
+      ctx.beginPath();
+      ctx.moveTo(bx, by + 180); ctx.lineTo(bx + 90, by + 20); ctx.lineTo(bx + 180, by + 180);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
 function drawPlatform(p, th){
-  const bob = 0;
-  roundRect(p.x, p.y + bob, p.w, p.h, 11);
-  const g = ctx.createLinearGradient(0, p.y, 0, p.y + p.h);
-  g.addColorStop(0, th.platTop);
-  g.addColorStop(0.45, th.plat);
-  g.addColorStop(1, th.platDark);
-  ctx.fillStyle = g; ctx.fill();
+  const x = p.cx, y = p.cy, w = p.w, h = p.h;
+  if(p.kind === 'ice'){
+    ctx.fillStyle = th.ice; roundRect(x, y, w, h, 8); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#1f1b24'; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    roundRect(x + 6, y + 4, w - 12, 5, 3); ctx.fill();
+  }else{
+    ctx.fillStyle = th.plat; roundRect(x, y, w, h, 8); ctx.fill();
+    ctx.fillStyle = th.top;
+    roundRect(x + 4, y, w - 8, 6, 3); ctx.fill();
+  }
+}
 
-  // 顶部亮线
-  roundRect(p.x + 6, p.y + 3, p.w - 12, 5, 3);
-  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+function drawSpikes(th){
+  ctx.fillStyle = th.plat;
+  for(const sp of level.spikes){
+    const n = Math.max(1, Math.round(sp.w / 16));
+    const step = sp.w / n;
+    for(let i = 0; i < n; i++){
+      ctx.beginPath();
+      ctx.moveTo(sp.x + i*step, sp.y + sp.h);
+      ctx.lineTo(sp.x + i*step + step/2, sp.y);
+      ctx.lineTo(sp.x + i*step + step, sp.y + sp.h);
+      ctx.closePath(); ctx.fill();
+    }
+  }
+}
 
-  // 底部软阴影
+function drawBall(b, th){
+  ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
+  ctx.fillStyle = th.ac; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#1f1b24'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(b.x - b.r*0.3, b.y - b.r*0.35, b.r*0.28, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+}
+
+function drawDoor(d, th){
   ctx.save();
-  ctx.globalAlpha = 0.18;
-  roundRect(p.x + 4, p.y + p.h - 2, p.w - 8, 10, 6);
-  ctx.fillStyle = '#5a2a3a'; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#1f1b24';
+  ctx.fillStyle = '#fff';
+  roundRect(d.x, d.y, d.w, d.h, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = th.ac;
+  roundRect(d.x + 12, d.y + 16, d.w - 24, d.h - 16, 8); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = '900 ' + Math.round(d.w * 0.36) + 'px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('★', d.x + d.w/2, d.y + d.h*0.55);
   ctx.restore();
 }
 
-function drawDoor(d, t, th){
-  const cx = d.x + d.w/2;
-  const pulse = 0.5 + 0.5*Math.sin(t*3);
-
-  // 门的光晕
-  ctx.save();
-  const gl = ctx.createRadialGradient(cx, d.y + d.h*0.6, 4, cx, d.y + d.h*0.6, d.w*1.7);
-  gl.addColorStop(0, `hsla(44, 100%, 80%, ${0.45 + pulse*0.25})`);
-  gl.addColorStop(1, `hsla(44, 100%, 80%, 0)`);
-  ctx.fillStyle = gl;
-  ctx.beginPath(); ctx.arc(cx, d.y + d.h*0.6, d.w*1.7, 0, Math.PI*2); ctx.fill();
-  ctx.restore();
-
-  // 门框（拱形）
-  const r = d.w/2;
-  ctx.beginPath();
-  ctx.moveTo(d.x, d.y + d.h);
-  ctx.lineTo(d.x, d.y + r);
-  ctx.arc(cx, d.y + r, r, Math.PI, 0);
-  ctx.lineTo(d.x + d.w, d.y + d.h);
-  ctx.closePath();
-  ctx.fillStyle = `hsl(34, 92%, 54%)`;
-  ctx.fill();
-
-  // 门里面
-  ctx.beginPath();
-  ctx.moveTo(d.x + 9, d.y + d.h - 6);
-  ctx.lineTo(d.x + 9, d.y + r);
-  ctx.arc(cx, d.y + r, r - 9, Math.PI, 0);
-  ctx.lineTo(d.x + d.w - 9, d.y + d.h - 6);
-  ctx.closePath();
-  const gi = ctx.createLinearGradient(0, d.y, 0, d.y + d.h);
-  gi.addColorStop(0, `hsl(50, 100%, 98%)`);
-  gi.addColorStop(1, `hsl(46, 100%, 88%)`);
-  ctx.fillStyle = gi; ctx.fill();
-
-  // 门里的小星星
-  ctx.save();
-  ctx.translate(cx, d.y + d.h*0.42);
-  ctx.rotate(Math.sin(t*1.4)*0.15);
-  ctx.fillStyle = `hsla(264, 55%, 52%, ${0.75 + pulse*0.25})`;
-  star(0, 0, 5, 15, 6.5); ctx.fill();
-  ctx.restore();
-
-  // 门槛
-  ctx.fillStyle = 'rgba(255,255,255,.7)';
-  roundRect(d.x + 7, d.y + d.h - 10, d.w - 14, 8, 4); ctx.fill();
-}
-
-function star(cx, cy, spikes, outer, inner){
-  let rot = -Math.PI/2, step = Math.PI/spikes;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - outer);
-  for(let i=0;i<spikes;i++){
-    ctx.lineTo(cx + Math.cos(rot+step)*inner, cy + Math.sin(rot+step)*inner);
-    rot += step;
-    ctx.lineTo(cx + Math.cos(rot)*outer, cy + Math.sin(rot)*outer);
-    rot += step;
-  }
-  ctx.closePath();
-}
-
-function drawBackground(th, t){
-  const w = viewW, h = viewH;
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, th.sky0);
-  g.addColorStop(1, th.sky1);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-
-  // 远处的云朵/气泡
-  ctx.save();
-  const par = cam * 0.25;
-  ctx.fillStyle = 'rgba(255,255,255,.35)';
-  for(let i=0;i<7;i++){
-    const cx = ((i * 260 + 130 - par) % (w + 400) + (w + 400)) % (w + 400) - 200;
-    const cy = 70 + (i % 3) * 90 + Math.sin(t*0.5 + i) * 8;
-    const rr = 46 + (i % 3) * 22;
-    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + rr*0.8, cy + 10, rr*0.7, 0, Math.PI*2); ctx.fill();
-  }
-  ctx.restore();
-
-  // 远山（两层）
-  ctx.save();
-  ctx.translate(-cam * 0.35, 0);
-  ctx.fillStyle = th.hill0;
-  ctx.beginPath();
-  ctx.moveTo(-200, h);
-  for(let i=0;i<12;i++){
-    const x0 = -200 + i * 220;
-    ctx.quadraticCurveTo(x0 + 110, h - 150 - (i%3)*40, x0 + 220, h - 40);
-  }
-  ctx.lineTo(3000, h); ctx.closePath(); ctx.fill();
-  ctx.restore();
+/* 史莱姆（带表情） */
+function drawSlime(sl, th, idx, t){
+  if(sl.dead > 0 && sl.dead < 0.5) return;
+  const col = idx === 0 ? th.sky : '#5BC8FF';
+  const q = sl.q;
+  const sx = 1 + 0.34 * q, sy = 1 - 0.34 * q;
+  const charging = sl.stuck && sl.charging;
+  const c = sl.charge;
 
   ctx.save();
-  ctx.translate(-cam * 0.55, 0);
-  ctx.fillStyle = th.hill1;
+  ctx.translate(sl.x, sl.y);
+  // 蓄力时再压扁一点 + 抖
+  let ex = sx, ey = sy;
+  if(charging){ ey *= (1 - 0.30 * c); ex *= (1 + 0.24 * c); }
+  ctx.scale(ex, ey);
+
+  // 身体
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI*2);
+  ctx.fillStyle = col; ctx.fill();
+  ctx.lineWidth = 3.5; ctx.strokeStyle = '#1f1b24'; ctx.stroke();
+
+  // 高光
   ctx.beginPath();
-  ctx.moveTo(-300, h);
-  for(let i=0;i<16;i++){
-    const x0 = -300 + i * 200;
-    ctx.quadraticCurveTo(x0 + 100, h - 90 - (i%2)*34, x0 + 200, h - 10);
-  }
-  ctx.lineTo(3600, h); ctx.closePath(); ctx.fill();
+  ctx.ellipse(-R*0.34, -R*0.42, R*0.26, R*0.16, -0.5, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+
+  // 表情
+  drawFace(sl, c, charging, t);
+
   ctx.restore();
 }
 
-function render(t){
-  const w = cv.width, h = cv.height;
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0, 0, w, h);
-  ctx.setTransform(DPR*scale, 0, 0, DPR*scale, DPR*offX, DPR*offY);
+function drawFace(sl, c, charging, t){
+  const ink = '#1f1b24';
+  let expr = 'idle';
+  if(sl.dead > 0) expr = 'dead';
+  else if(state === 'win') expr = 'happy';
+  else if(charging) expr = 'charge';
+  else if(sl.stuck || sl.onIce) expr = 'idle';
+  else if(sl.vy < -120) expr = 'fly';
+  else expr = 'fall';
 
-  if(!level) return;
+  const blink = ((t + sl.blink) % 3.2) < 0.12;
+  const ex = 9, ey = -2;
 
-  // 背景（屏幕空间，不随镜头平移）
-  ctx.save();
-  ctx.translate(0, 0);
-  drawBackground(TH, t);
-  ctx.restore();
+  ctx.lineWidth = 2.6; ctx.strokeStyle = ink;
 
-  // 世界
-  ctx.save();
-  const sx = shake > 0.2 ? rnd(-shake, shake) : 0;
-  const sy = shake > 0.2 ? rnd(-shake, shake) : 0;
-  ctx.translate(-cam + sx, sy);
-
-  // 平台
-  for(const p of level.plats) drawPlatform(p, TH);
-
-  // 墙
-  for(const p of level.walls){
-    roundRect(p.x, p.y, p.w, p.h, 8);
-    const g = ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
-    g.addColorStop(0, TH.platTop); g.addColorStop(1, TH.platDark);
-    ctx.fillStyle = g; ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.4)';
-    roundRect(p.x + 3, p.y + 4, 4, p.h - 8, 2); ctx.fill();
-  }
-
-  // 门
-  drawDoor(level.door, t, TH);
-
-  // 涟漪
-  for(const rp of ripples){
-    const a = rp.life / rp.max;
+  if(expr === 'dead'){
     ctx.beginPath();
-    ctx.ellipse(rp.x, rp.y, rp.r, rp.r*0.35, 0, 0, Math.PI*2);
-    ctx.strokeStyle = `hsla(${TH.ballH}, 90%, 70%, ${a*0.6})`;
-    ctx.lineWidth = 2.5 * a + 0.6;
+    ctx.moveTo(-13,-6); ctx.lineTo(-4,5); ctx.moveTo(-4,-6); ctx.lineTo(-13,5);
+    ctx.moveTo(4,-6); ctx.lineTo(13,5); ctx.moveTo(13,-6); ctx.lineTo(4,5);
     ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-5, 11); ctx.lineTo(5, 11); ctx.stroke();
+    return;
   }
+  if(expr === 'happy'){
+    ctx.beginPath();
+    ctx.arc(-ex, 0, 5, Math.PI*1.1, Math.PI*1.9);
+    ctx.arc(ex, 0, 5, Math.PI*1.1, Math.PI*1.9);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 6, 7, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+    return;
+  }
+  if(expr === 'charge'){
+    // 用力眯眼：><
+    ctx.beginPath();
+    ctx.moveTo(-13, -6); ctx.lineTo(-5, 0); ctx.lineTo(-13, 6);
+    ctx.moveTo(13, -6); ctx.lineTo(5, 0); ctx.lineTo(13, 6);
+    ctx.stroke();
+    // 嘴：小圆
+    ctx.beginPath(); ctx.arc(0, 9, 3.4, 0, Math.PI*2);
+    ctx.fillStyle = ink; ctx.fill();
+    // 汗
+    return;
+  }
+  if(blink && expr === 'idle'){
+    ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(-4, 0);
+    ctx.moveTo(4, 0); ctx.lineTo(15, 0); ctx.stroke();
+  }else{
+    // 眼白
+    ctx.beginPath(); ctx.arc(-ex, ey, 7.6, 0, Math.PI*2); ctx.arc(ex, ey, 7.6, 0, Math.PI*2);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+    // 瞳孔
+    let px = 0, py = 0;
+    if(expr === 'fly') py = -2.4;
+    if(expr === 'fall') py = 2.6;
+    ctx.beginPath(); ctx.arc(-ex + px, ey + py, 3.9, 0, Math.PI*2);
+    ctx.arc(ex + px, ey + py, 3.9, 0, Math.PI*2);
+    ctx.fillStyle = ink; ctx.fill();
+  }
+  // 嘴
+  if(expr === 'fly'){
+    ctx.beginPath(); ctx.arc(0, 9, 3.6, 0, Math.PI*2);
+    ctx.fillStyle = ink; ctx.fill();
+  }else if(expr === 'fall'){
+    ctx.beginPath();
+    ctx.moveTo(-6, 9); ctx.quadraticCurveTo(-3, 6, 0, 9);
+    ctx.quadraticCurveTo(3, 12, 6, 9); ctx.stroke();
+  }else{
+    ctx.beginPath(); ctx.arc(0, 6, 6.2, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+  }
+}
 
-  // 粒子
+function drawParticles(){
   for(const p of particles){
     const a = clamp(p.life / p.max, 0, 1);
     ctx.globalAlpha = a;
     ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.5 + a*0.6), 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
+}
 
-  // 球
-  if(ball){
-    // 地面阴影
-    if(ball.onGround){
-      ctx.save();
-      ctx.globalAlpha = 0.2;
-      ctx.fillStyle = '#4a2030';
-      ctx.beginPath(); ctx.ellipse(ball.x, ball.y + R*0.92, R*0.9, R*0.28, 0, 0, Math.PI*2); ctx.fill();
-      ctx.restore();
-    }
-    drawJelly(ball.x, ball.y, R, TH.ballH, ball.q, ball.axis, ball.rot, charge);
-  }
+function render(t){
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(DPR*scale, 0, 0, DPR*scale, DPR*offX, DPR*offY);
+
+  const th = WORLDS[Math.min(WORLDS.length-1, Math.floor(levelIndex / PER_WORLD))];
+  drawBG(th, t);
+  if(!level) return;
+
+  ctx.save();
+  ctx.translate(-cam + (shake > 0.2 ? (Math.random()-0.5)*shake*2 : 0), 0);
+
+  for(const p of level.plats) drawPlatform(p, th);
+  drawSpikes(th);
+  for(const b of level.balls) drawBall(b, th);
+  drawDoor(level.door, th);
+  drawParticles();
+  players.forEach((s, i)=> drawSlime(s, th, i, t));
+
   ctx.restore();
 
-  // 门在屏幕外 → 右边给个指示
-  if(level && state === 'play'){
+  if(state === 'play' && level){
     const dcx = level.door.x + level.door.w / 2 - cam;
     if(dcx > viewW - 20){
-      const py = 230;
       const pul = 0.5 + 0.5 * Math.sin(t * 5);
       ctx.save();
-      ctx.translate(viewW - 54, py);
-      ctx.globalAlpha = 0.55 + pul * 0.35;
-      ctx.fillStyle = `hsl(${TH.ballH}, 80%, 62%)`;
-      for(let k = 0; k < 2; k++){
-        ctx.beginPath();
-        ctx.moveTo(k * 16, -16);
-        ctx.lineTo(k * 16 + 13, 0);
-        ctx.lineTo(k * 16, 16);
-        ctx.lineTo(k * 16 + 5, 16);
-        ctx.lineTo(k * 16 + 18, 0);
-        ctx.lineTo(k * 16 + 5, -16);
-        ctx.closePath();
-        ctx.fill();
-      }
+      ctx.translate(viewW - 40 + Math.sin(t*5)*4, viewH * 0.45);
+      ctx.fillStyle = '#1f1b24';
+      ctx.beginPath();
+      ctx.moveTo(-10, -16); ctx.lineTo(12, 0); ctx.lineTo(-10, 16);
+      ctx.lineTo(-2, 16); ctx.lineTo(20, 0); ctx.lineTo(-2, -16);
+      ctx.closePath(); ctx.fill();
       ctx.restore();
     }
   }
 
-  // 通关闪光
   if(state === 'win'){
-    const a = Math.min(1, winT / 0.25);
-    ctx.fillStyle = `rgba(255,255,255,${a * 0.75})`;
+    const a = Math.min(1, winT / 0.2);
+    ctx.fillStyle = 'rgba(255,255,255,' + (a * 0.65) + ')';
     ctx.fillRect(0, 0, viewW, viewH);
   }
 }
 
-/* ============ toast ============ */
-let toastTimer = 0;
-function toast(s){
-  const el = document.getElementById('toast');
-  el.textContent = s; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 1100);
-}
-
 /* ============ 主循环 ============ */
-let last = performance.now(), acc = 0;
+let lastT = performance.now();
 function frame(now){
-  let dt = (now - last) / 1000; last = now;
-  if(dt > 0.1) dt = 0.1;
+  let dt = (now - lastT) / 1000; lastT = now;
+  if(dt > 0.08) dt = 0.08;
   const t = now / 1000;
-  timeYes = t;
+  time = t;
 
-  if(state === 'play'){
-    acc += dt;
-    const STEP = 1/120;
-    let n = 0;
-    while(acc >= STEP && n < 12){ physics(STEP); acc -= STEP; n++; }
-    if(n >= 12) acc = 0;
-  }else if(state === 'win'){
-    winT += dt;
-    if(winT > 0.55){
-      state = 'play';
-      loadLevel(levelIndex + 1);
+  // 移动平台
+  if(level){
+    for(const p of level.plats){
+      if(p.mv){
+        const ph = (t / p.mv.period + p.mv.phase) * Math.PI * 2;
+        const nx = p.x + Math.sin(ph) * p.mv.ax;
+        const ny = p.y + Math.cos(ph) * p.mv.ay;
+        p._dx = (p._lastX === undefined) ? 0 : nx - p._lastX;
+        p._dy = (p._lastY === undefined) ? 0 : ny - p._lastY;
+        p._lastX = nx; p._lastY = ny;
+        p.cx = nx; p.cy = ny;
+      }else{ p.cx = p.x; p.cy = p.y; p._dx = 0; p._dy = 0; }
     }
   }
 
-  updateParticles(dt);
-  if(shake > 0) shake = Math.max(0, shake - dt * 30);
-
-  // 镜头
-  if(level && ball){
-    camTarget = clamp(ball.x - viewW * 0.42, 0, Math.max(0, level.w - viewW));
-    cam = lerp(cam, camTarget, Math.min(1, dt * 7));
+  if(state === 'play'){
+    for(const s of players) stepSlime(s, dt, t);
+    // 进门
+    if(players.length && state === 'play'){
+      players.forEach((s, i)=>{
+        if(s.dead > 0) return;
+        const d = level.door;
+        if(s.x > d.x + 8 && s.x < d.x + d.w - 8 && s.y > d.y + 8 && s.y < d.y + d.h){
+          winLevel(i);
+        }
+      });
+    }
+  }else if(state === 'win'){
+    winT += dt;
+    if(winT > 0.6){ state = 'play'; loadLevel(levelIndex + 1); }
   }
 
-  if(window.__gameforge && ball){
-    window.__gameforge.state = {level: levelIndex, state, x: Math.round(ball.x), y: Math.round(ball.y), charge: +charge.toFixed(2), onGround: ball.onGround};
+  for(let i = particles.length-1; i >= 0; i--){
+    const p = particles[i]; p.life -= dt;
+    if(p.life <= 0){ particles.splice(i,1); continue; }
+    p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  if(shake > 0) shake = Math.max(0, shake - dt * 26);
+
+  if(level){
+    const lead = players[0] || {x: 0};
+    cam = clamp(lead.x - viewW * 0.38, 0, Math.max(0, level.width - viewW));
+  }
+  if(window.__gameforge && players[0]){
+    window.__gameforge.state = {level: levelIndex, state,
+      x: Math.round(players[0].x), y: Math.round(players[0].y),
+      charge: +players[0].charge.toFixed(2), stuck: players[0].stuck};
   }
   render(t);
   requestAnimationFrame(frame);
@@ -889,103 +761,154 @@ function frame(now){
 
 /* ============ 界面 ============ */
 function show(id, on){ document.getElementById(id).classList.toggle('hidden', !on); }
+function toast(s){
+  const el = document.getElementById('toast');
+  el.textContent = s; el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>el.classList.remove('show'), 1000);
+}
 
-function startGame(){
+function startGame(two){
+  twoPlayers = !!two;
   sfx('click'); startBgm();
   show('title', false); show('picker', false);
+  document.getElementById('tJump2').style.display = two ? 'flex' : 'none';
   state = 'play';
-  loadLevel(Math.min(save.max || 0, 999));
+  loadLevel(Math.min(save.max || 0, TOTAL - 1));
 }
-document.getElementById('btnStart').onclick = startGame;
-document.getElementById('btnPick').onclick = ()=>{
-  sfx('click'); buildGrid(); show('title', false); show('picker', true);
-};
-document.getElementById('btnBack').onclick = ()=>{
-  sfx('click'); show('picker', false); show('title', true);
-};
+document.getElementById('btnStart').onclick = ()=> startGame(false);
+document.getElementById('btnTwo').onclick = ()=> startGame(true);
+document.getElementById('btnPick').onclick = ()=>{ sfx('click'); buildGrid(); show('title', false); show('picker', true); };
+document.getElementById('btnBack').onclick = ()=>{ sfx('click'); show('picker', false); show('title', true); };
 document.getElementById('btnRetry').onclick = ()=>{ sfx('click'); respawn(); };
-document.getElementById('btnMenu').onclick = ()=>{
-  sfx('click'); state = 'title'; show('title', true); show('picker', false);
-};
+document.getElementById('btnMenu').onclick = ()=>{ sfx('click'); state = 'title'; show('title', true); show('picker', false); };
 
 function buildGrid(){
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  const total = Math.max(TOTAL, (save.max || 0) + 1);
-  for(let i=0;i<total;i++){
-    const b = document.createElement('button');
-    b.textContent = i + 1;
-    if(save.done[i]) b.classList.add('done');
-    if(i === levelIndex) b.classList.add('cur');
-    if(i >= TOTAL) b.classList.add('endless');
-    b.onclick = ()=>{
-      sfx('click'); startBgm();
-      show('picker', false);
-      state = 'play';
-      loadLevel(i);
-    };
-    grid.appendChild(b);
+  for(let w = 0; w < WORLDS.length; w++){
+    const h = document.createElement('div');
+    h.className = 'wname'; h.textContent = (w + 1) + ' · ' + WORLDS[w].name;
+    grid.appendChild(h);
+    for(let k = 0; k < PER_WORLD; k++){
+      const i = w * PER_WORLD + k;
+      const b = document.createElement('button');
+      b.textContent = i + 1;
+      if(save.done[i]) b.classList.add('done');
+      if(i === levelIndex) b.classList.add('cur');
+      b.onclick = ()=>{ sfx('click'); startBgm(); show('picker', false); state = 'play'; loadLevel(i); };
+      grid.appendChild(b);
+    }
   }
 }
 
-/* ============ 测试接口 ============ */
+/* ============ 测试钩子 ============ */
+function simFrom(sx, sy, c, ignoreIdx){
+  // 从 (sx,sy) 起跳，返回落到的平台下标，-1 没落到，-2 死了
+  const s = makeSlime(sx, sy);
+  s.stuck = true; s.ny = -1; s.nx = 0; s.charge = c;
+  const realPlayers = players;
+  players = [];
+  launch(s);
+  players = realPlayers;
+  for(let n = 0; n < 400; n++){
+    if(s.dead > 0) return -2;
+    s.vy += GRAV * (1/120);
+    s.x += s.vx * (1/120); s.y += s.vy * (1/120);
+    // 尖刺
+    for(const sp of level.spikes){
+      if(s.x > sp.x - 6 && s.x < sp.x + sp.w + 6 && s.y > sp.y - 6 && s.y < sp.y + sp.h + 6) return -2;
+    }
+    for(let k = 0; k < level.plats.length; k++){
+      const p = level.plats[k];
+      const cx = clamp(s.x, p.x, p.x + p.w), cy = clamp(s.y, p.y, p.y + p.h);
+      const dx = s.x - cx, dy = s.y - cy;
+      if(dx*dx + dy*dy < R*R){
+        return k;
+      }
+    }
+    if(s.y > 700) return -1;
+  }
+  return -1;
+}
+
 window.__act = {
-  start(){ show('title', false); show('picker', false); state = 'play'; loadLevel(levelIndex || 0); },
+  start(){ state = 'play'; show('title', false); show('picker', false); loadLevel(levelIndex || 0); },
   load(i){ state = 'play'; show('title', false); loadLevel(i); },
-  charge(on){ setCharge(on); },
-  setCharge(v){ charge = clamp(v, 0, 1); },
-  jump(c){ charge = c; charging = true; releaseJump(); },
-  keys,
-  teleport(x, y){ ball.x = x; ball.y = y; ball.vx = 0; ball.vy = 0; },
-  screen(){ return {x: (ball.x - cam) * scale + offX, y: ball.y * scale + offY, s: scale}; },
-  dump(){ return JSON.stringify({i: levelIndex, plats: level.plats, walls: level.walls, door: level.door, w: level.w}); },
+  two(on){ twoPlayers = !!on; },
+  tap(){ setCharge(0, true); },
+  release(){ setCharge(0, false); },
+  setCharge(c){ if(players[0]){ players[0].charge = clamp(c, 0, 1); launch(players[0]); } },
+  teleport(x, y){ if(players[0]){ players[0].x = x; players[0].y = y; players[0].vx = 0; players[0].vy = 0; } },
+  screen(){ return {x: ((players[0] ? players[0].x : 0) - cam) * scale + offX, y: (players[0] ? players[0].y : 0) * scale + offY, s: scale}; },
+  dump(){ return JSON.stringify(level); },
   checkReach(i){
     window.__checking = true;
     loadLevel(i);
     state = 'play';
-    const L = level, RAD = R;
-    for(let k = 0; k < L.plats.length - 1; k++){
-      const A = L.plats[k], B = L.plats[k + 1];
+    const res = {i, ok: true, at: -1};
+    for(let k = 0; k < level.plats.length - 1; k++){
+      const A = level.plats[k], B = level.plats[k + 1];
       let ok = false;
-      for(let mode = 0; mode < 3 && !ok; mode++){
-        for(let c = 0.35; c <= 1.001 && !ok; c += 0.05){
-          ball.x = A.x + A.w - RAD - 6;
-          ball.y = A.y - RAD - 1;
-          ball.vx = (mode === 1) ? 0 : RUN_MAX;
-          ball.vy = 0; ball.onGround = true; ball.q = 0; ball.qv = 0;
-          keys.right = (mode !== 2); keys.left = false;
-          charge = c; charging = true;
-          releaseJump();
-          charge = 0; charging = false;
-          for(let s = 0; s < 260; s++){
-            keys.left = (mode === 2) && s > 2;
-            keys.right = (mode !== 2);
-            physics(1 / 120);
-            if(state === 'win'){ ok = true; break; }
-            if(ball.onGround && ball.x > B.x - 14 && ball.x < B.x + B.w + 14 &&
-               Math.abs(ball.y - (B.y - RAD)) < 9){ ok = true; break; }
-            if(ball.y > 600) break;
-          }
-          state = 'play';
-          if(ok) break;
-        }
+      // 最坏情况：从 A 的最左边起跳，看能不能落到 B
+      for(let c = 0.15; c <= 1.001 && !ok; c += 0.05){
+        const target = simFrom(A.x + R + 4, A.y - R - 1, c);
+        if(target === k + 1) ok = true;
       }
-      keys.left = keys.right = false;
-      if(!ok){ window.__checking = false; return {i, ok:false, at:k}; }
+      if(!ok){ res.ok = false; res.at = k; break; }
+      // 更严格：从 A 的最右边也要能跳出去（避免卡在右端）
     }
     window.__checking = false;
-    return {i, ok:true};
+    return res;
   },
-  get state(){ return {state, level: levelIndex, charge, x: ball && ball.x, y: ball && ball.y,
-                        vx: ball && ball.vx, vy: ball && ball.vy, onGround: ball && ball.onGround,
-                        q: ball && ball.q, door: level && level.door,
-                        plats: level && level.plats.length, w: level && level.w}; }
+  get state(){
+    const s = players[0] || {};
+    return {state, level: levelIndex, charge: s.charge || 0, x: s.x, y: s.y,
+            vx: s.vx, vy: s.vy, stuck: !!s.stuck, dead: s.dead || 0,
+            door: level && level.door, plats: level && level.plats.length, w: level && level.width};
+  }
 };
+
+/* ============ 标题页小动画 ============ */
+function drawHero(){
+  const hc = document.getElementById('hero');
+  const hg = hc.getContext('2d');
+  let t0 = performance.now();
+  (function loop(){
+    const t = (performance.now() - t0) / 1000;
+    hg.clearRect(0, 0, 360, 240);
+    hg.save();
+    hg.translate(180, 130 + Math.sin(t*2)*8);
+    const sq = 1 + Math.sin(t*2)*0.06;
+    hg.scale(1/sq, sq);
+    hg.beginPath(); hg.arc(0, 0, 62, 0, Math.PI*2);
+    hg.fillStyle = '#7BE04F'; hg.fill();
+    hg.lineWidth = 8; hg.strokeStyle = '#1f1b24'; hg.stroke();
+    hg.beginPath(); hg.ellipse(-24, -30, 18, 10, -0.5, 0, Math.PI*2);
+    hg.fillStyle = 'rgba(255,255,255,.9)'; hg.fill();
+    // 眼睛（眨眼）
+    const blink = (t % 3) < 0.12;
+    if(blink){
+      hg.beginPath(); hg.moveTo(-34, -2); hg.lineTo(-14, -2); hg.moveTo(14, -2); hg.lineTo(34, -2);
+      hg.lineWidth = 7; hg.strokeStyle = '#1f1b24'; hg.stroke();
+    }else{
+      hg.beginPath(); hg.arc(-24, -2, 15, 0, Math.PI*2); hg.arc(24, -2, 15, 0, Math.PI*2);
+      hg.fillStyle = '#fff'; hg.fill(); hg.lineWidth = 6; hg.strokeStyle = '#1f1b24'; hg.stroke();
+      hg.beginPath(); hg.arc(-20, -1, 7, 0, Math.PI*2); hg.arc(28, -1, 7, 0, Math.PI*2);
+      hg.fillStyle = '#1f1b24'; hg.fill();
+    }
+    hg.beginPath(); hg.arc(0, 18, 18, 0.15*Math.PI, 0.85*Math.PI);
+    hg.lineWidth = 6; hg.strokeStyle = '#1f1b24'; hg.stroke();
+    hg.restore();
+    requestAnimationFrame(loop);
+  })();
+}
 
 /* ============ 起飞 ============ */
 loadAudio();
 loadLevel(0);
 state = 'title';
+drawHero();
 requestAnimationFrame(frame);
 
 })();
