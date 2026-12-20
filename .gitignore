@@ -1,0 +1,7 @@
+logs/
+截图/
+playtests/
+自检报告.txt
+同步到GitHub.py
+发布前自检.pyw
+__pycache__/

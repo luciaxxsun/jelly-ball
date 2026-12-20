@@ -1,0 +1,317 @@
+{
+  "name": "\u679c\u51bb\u7403\u7403",
+  "created": "2026-12-20T16:49:40",
+  "assets": [
+    {
+      "name": "jump",
+      "kind": "sfx",
+      "files": [
+        "assets\\sfx\\jump_1.wav",
+        "assets\\sfx\\jump_2.wav",
+        "assets\\sfx\\jump_3.wav"
+      ],
+      "recipe": {
+        "tool": "forge_sfx",
+        "engine": "synth",
+        "variants": [
+          {
+            "preset": "jump",
+            "seed": 12,
+            "style": "retro",
+            "variation": 0,
+            "sfxr": {
+              "wave_type": 0,
+              "env_attack": 0.0,
+              "env_sustain": 0.14278010587761034,
+              "env_punch": 0.0,
+              "env_decay": 0.10217208861801359,
+              "base_freq": 0.62,
+              "freq_limit": 0.0,
+              "freq_ramp": 0.23328209422496762,
+              "freq_dramp": 0.0,
+              "vib_strength": 0.0,
+              "vib_speed": 0.0,
+              "arp_mod": 0.0,
+              "arp_speed": 0.0,
+              "duty": 0.2847424072131288,
+              "duty_ramp": 0.0,
+              "repeat_speed": 0.0,
+              "pha_offset": 0.0,
+              "pha_ramp": 0.0,
+              "lpf_freq": 1.0,
+              "lpf_ramp": 0.0,
+              "lpf_resonance": 0.0,
+              "hpf_freq": 0.08221444184349942,
+              "hpf_ramp": 0.0,
+              "sound_vol": 0.5
+            },
+            "file": "jump_1.wav",
+            "seconds": 0.07
+          },
+          {
+            "preset": "jump",
+            "seed": 12,
+            "style": "retro",
+            "variation": 1,
+            "sfxr": {
+              "wave_type": 0,
+              "env_attack": 0.0,
+              "env_sustain": 0.1314407224702001,
+              "env_punch": 0.0,
+              "env_decay": 0.1249321334088032,
+              "base_freq": 0.62,
+              "freq_limit": 0.024366430154320634,
+              "freq_ramp": 0.27917602487755677,
+              "freq_dramp": -0.033470528561279835,
+              "vib_strength": 0.0,
+              "vib_speed": 0.0,
+              "arp_mod": 0.0,
+              "arp_speed": 0.0,
+              "duty": 0.2847424072131288,
+              "duty_ramp": -0.001110385096963637,
+              "repeat_speed": 0.0,
+              "pha_offset": 0.022781713447018542,
+              "pha_ramp": 0.0,
+              "lpf_freq": 1.0,
+              "lpf_ramp": -0.006534538486742257,
+              "lpf_resonance": 0.0,
+              "hpf_freq": 0.08221444184349942,
+              "hpf_ramp": -0.04236803968961431,
+              "sound_vol": 0.5
+            },
+            "file": "jump_2.wav",
+            "seconds": 0.075
+          },
+          {
+            "preset": "jump",
+            "seed": 12,
+            "style": "retro",
+            "variation": 2,
+            "sfxr": {
+              "wave_type": 0,
+              "env_attack": 0.0,
+              "env_sustain": 0.1267435780539659,
+              "env_punch": 0.0,
+              "env_decay": 0.10217208861801359,
+              "base_freq": 0.62,
+              "freq_limit": 0.0,
+              "freq_ramp": 0.22100788805509275,
+              "freq_dramp": 0.012538746691856867,
+              "vib_strength": 0.0,
+              "vib_speed": 0.0,
+              "arp_mod": 0.048296372300288326,
+              "arp_speed": 0.013204495018621129,
+              "duty": 0.23978775534855418,
+              "duty_ramp": 0.0226433003511102,
+              "repeat_speed": 0.0,
+              "pha_offset": 0.039616873730417695,
+              "pha_ramp": 0.0,
+              "lpf_freq": 1.0,
+              "lpf_ramp": 0.0,
+              "lpf_resonance": 0.0,
+              "hpf_freq": 0.08221444184349942,
+              "hpf_ramp": 0.0,
+              "sound_vol": 0.5
+            },
+            "file": "jump_3.wav",
+            "seconds": 0.06
+          }
+        ]
+      },
+      "created": "2026-12-20T16:49:40",
+      "license": "CC0-1.0 (procedurally generated)"
+    },
+    {
+      "name": "land",
+      "kind": "sfx",
+      "files": [
+        "assets\\sfx\\land_1.wav",
+        "assets\\sfx\\land_2.wav",
+        "assets\\sfx\\land_3.wav"
+      ],
+      "recipe": {
+        "tool": "forge_sfx",
+        "engine": "synth",
+        "variants": [
+          {
+            "preset": "thud",
+            "seed": 41,
+            "style": "retro",
+            "variation": 0,
+            "file": "land_1.wav",
+            "seconds": 0.45
+          },
+          {
+            "preset": "thud",
+            "seed": 41,
+            "style": "retro",
+            "variation": 1,
+            "file": "land_2.wav",
+            "seconds": 0.45
+          },
+          {
+            "preset": "thud",
+            "seed": 41,
+            "style": "retro",
+            "variation": 2,
+            "file": "land_3.wav",
+            "seconds": 0.45
+          }
+        ]
+      },
+      "created": "2026-12-20T16:49:45",
+      "license": "CC0-1.0 (procedurally generated)"
+    },
+    {
+      "name": "wall",
+      "kind": "sfx",
+      "files": [
+        "assets\\sfx\\wall_1.wav",
+        "assets\\sfx\\wall_2.wav",
+        "assets\\sfx\\wall_3.wav"
+      ],
+      "recipe": {
+        "tool": "forge_sfx",
+        "engine": "synth",
+        "variants": [
+          {
+            "preset": "impact",
+            "seed": 55,
+            "style": "retro",
+            "variation": 0,
+            "file": "wall_1.wav",
+            "seconds": 0.45
+          },
+          {
+            "preset": "impact",
+            "seed": 55,
+            "style": "retro",
+            "variation": 1,
+            "file": "wall_2.wav",
+            "seconds": 0.45
+          },
+          {
+            "preset": "impact",
+            "seed": 55,
+            "style": "retro",
+            "variation": 2,
+            "file": "wall_3.wav",
+            "seconds": 0.45
+          }
+        ]
+      },
+      "created": "2026-12-20T16:49:49",
+      "license": "CC0-1.0 (procedurally generated)"
+    },
+    {
+      "name": "door",
+      "kind": "sfx",
+      "files": [
+        "assets\\sfx\\door.wav"
+      ],
+      "recipe": {
+        "tool": "forge_sfx",
+        "engine": "synth",
+        "variants": [
+          {
+            "preset": "powerup",
+            "seed": 77,
+            "style": "retro",
+            "variation": 0,
+            "sfxr": {
+              "wave_type": 0,
+              "env_attack": 0.0,
+              "env_sustain": 0.05818858610359082,
+              "env_punch": 0.0,
+              "env_decay": 0.35226023394203354,
+              "base_freq": 0.27214805452480206,
+              "freq_limit": 0.0,
+              "freq_ramp": 0.0730125073974207,
+              "freq_dramp": 0.0,
+              "vib_strength": 0.39052631035289936,
+              "vib_speed": 0.36679983990405735,
+              "arp_mod": 0.0,
+              "arp_speed": 0.0,
+              "duty": 0.19554368643752182,
+              "duty_ramp": 0.0,
+              "repeat_speed": 0.0,
+              "pha_offset": 0.0,
+              "pha_ramp": 0.0,
+              "lpf_freq": 1.0,
+              "lpf_ramp": 0.0,
+              "lpf_resonance": 0.0,
+              "hpf_freq": 0.0,
+              "hpf_ramp": 0.0,
+              "sound_vol": 0.5
+            },
+            "file": "door.wav",
+            "seconds": 0.289
+          }
+        ]
+      },
+      "created": "2026-12-20T16:49:53",
+      "license": "CC0-1.0 (procedurally generated)"
+    },
+    {
+      "name": "click",
+      "kind": "sfx",
+      "files": [
+        "assets\\sfx\\click.wav"
+      ],
+      "recipe": {
+        "tool": "forge_sfx",
+        "engine": "synth",
+        "variants": [
+          {
+            "preset": "ui_click",
+            "seed": 21,
+            "style": "retro",
+            "variation": 0,
+            "file": "click.wav",
+            "seconds": 0.03
+          }
+        ]
+      },
+      "created": "2026-12-20T16:49:59",
+      "license": "CC0-1.0 (procedurally generated)"
+    },
+    {
+      "name": "bgm",
+      "kind": "music",
+      "files": [
+        "assets\\music\\bgm.wav",
+        "assets\\music\\bgm.mid"
+      ],
+      "recipe": {
+        "tool": "forge_music",
+        "mood": "happy",
+        "style": "chiptune",
+        "seed": 31,
+        "bpm": 104,
+        "bars": 16,
+        "key": "C",
+        "mode": "major",
+        "progression": [
+          0,
+          5,
+          3,
+          4,
+          0,
+          3,
+          0,
+          4,
+          0,
+          5,
+          3,
+          4,
+          0,
+          3,
+          0,
+          4
+        ]
+      },
+      "created": "2026-12-20T16:50:05",
+      "license": "CC0-1.0 (procedurally generated)"
+    }
+  ]
+}
