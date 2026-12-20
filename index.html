@@ -624,6 +624,15 @@ function drawSlime(sl, th, idx, t){
   ctx.save();
   ctx.translate(sl.x, sl.y);
 
+  // 站在地上时的小影子
+  if(sl.stuck){
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = '#8A4A6E';
+    ctx.beginPath(); ctx.ellipse(0, R * 0.98, R * 0.9, R * 0.26, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
   // 外发光
   const gg = ctx.createRadialGradient(0, 0, R * 0.6, 0, 0, R * 1.8);
   gg.addColorStop(0, pink ? 'rgba(255,170,215,.55)' : 'rgba(160,220,255,.55)');
